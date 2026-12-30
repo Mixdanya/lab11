@@ -85,9 +85,9 @@ int task2()
 int dz()
 {
     double arr[100];
-    int n, i, first_pos = -1, last_pos = -1;
+    int n, i, min_idx = 0;
     double sum = 0.0;
-    printf("\nДомашнее задание\n");
+    printf("\nДомашнее задание (вариант 20)\n");
     printf("Введите количество элементов массива (1..100): ");
     if (scanf("%d", &n) != 1 || n < 1 || n > 100)
     {
@@ -98,21 +98,16 @@ int dz()
     {
         printf("arr[%d] = ", i);
         if (scanf("%lf", &arr[i]) != 1) return 0;
-        if (arr[i] > 0.0)
-        {
-            if (first_pos == -1) first_pos = i;
-            last_pos = i;
-        }
+        if (arr[i] < arr[min_idx])
+            min_idx = i;
     }
-    if (first_pos == -1 || first_pos == last_pos)
+    printf("Минимальный элемент: arr[%d] = %.4lf\n", min_idx, arr[min_idx]);
+    if (min_idx + 3 >= n)
     {
-        printf("Недостаточно положительных элементов.\n");
+        printf("После минимального элемента меньше трех элементов.\n");
         return 0;
     }
-    for (i = first_pos + 1; i < last_pos; i++)
-    {
-        sum += arr[i];
-    }
-    printf("Сумма элементов между первым и последним положительными: %.4lf\n", sum);
+    sum = arr[min_idx + 1] + arr[min_idx + 2] + arr[min_idx + 3];
+    printf("Сумма трех соседних элементов после минимального: %.4lf\n", sum);
     return 0;
 }
