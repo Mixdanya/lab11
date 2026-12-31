@@ -29,85 +29,83 @@ int task1()
 {
     float A[N];
     float B[N];
-    float temp, sum = 0.0f;
-    int i;
+    float temp, sum = 0;
     printf("\nЗадание 1\n");
-    for (i = 0; i < N; i++)
+    for (int i = 0; i < N; i++)
     {
         printf("a[%d] = ", i + 1);
-        if (scanf("%f", &temp) != 1) return 0;
+        scanf("%f", &temp);
         A[i] = temp;
-        B[i] = truncf(A[i]);
+        B[i] = (float)(int)A[i];
         sum += A[i];
     }
     printf("\n| индекс | исходное значение | новое значение |\n");
-    for (i = 0; i < N; i++)
+    for (int i = 0; i < N; i++)
     {
         printf("| %6d | %17.3f | %14.3f |\n", i, A[i], B[i]);
     }
-    printf("Среднее арифметическое элементов массива: %.3f\n", sum / N);
+    printf("Среднее арифметическое: %.3f\n", sum / N);
     return 0;
 }
 
 int task2()
 {
     double B[M];
-    double x, step;
-    double sum_pos = 0.0, sum_neg = 0.0;
+    double x, step = (2.2 - 0.1) / (M - 1);
+    double sum_pos = 0, sum_neg = 0;
     int count_pos = 0, count_neg = 0;
-    int i;
     printf("\nЗадание 2\n");
-    step = (2.2 - 0.1) / (M - 1);
-    for (i = 0; i < M; i++)
+    for (int i = 0; i < M; i++)
     {
         x = 0.1 + i * step;
         B[i] = calc_func(x);
-        if (B[i] > 0.0)
+        if (B[i] > 0)
         {
             sum_pos += B[i];
             count_pos++;
         }
-        else if (B[i] < 0.0)
+        else if (B[i] < 0)
         {
             sum_neg += B[i];
             count_neg++;
         }
     }
-    printf("Массив B: сумма полож. = %.4lf, сумма отриц. = %.4lf, полож. = %d, отриц. = %d",
+    printf("Массив B: полож. сумма = %.4lf, отриц. сумма = %.4lf, полож. = %d, отриц. = %d",
         sum_pos, sum_neg, count_pos, count_neg);
     if (count_pos > 0)
         printf(", среднее полож. = %.4lf\n", sum_pos / count_pos);
     else
-        printf(", положительных элементов нет\n");
+        printf("\n");
     return 0;
 }
 
 int dz()
 {
     double arr[100];
-    int n, i, min_idx = 0;
-    double sum = 0.0;
-    printf("\nДомашнее задание (вариант 20)\n");
-    printf("Введите количество элементов массива (1..100): ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > 100)
+    int n, min_idx = 0;
+    double sum = 0;
+    printf("\nДомашнее задание\n");
+    printf("Введите количество элементов (1..100): ");
+    scanf("%d", &n);
+    if (n < 1 || n > 100)
     {
-        printf("Неверный размер массива.\n");
+        printf("Неверный размер.\n");
         return 0;
     }
-    for (i = 0; i < n; i++)
+    for (int i = 0; i < n; i++)
     {
         printf("arr[%d] = ", i);
-        if (scanf("%lf", &arr[i]) != 1) return 0;
+        scanf("%lf", &arr[i]);
         if (arr[i] < arr[min_idx])
             min_idx = i;
     }
-    printf("Минимальный элемент: arr[%d] = %.4lf\n", min_idx, arr[min_idx]);
+    printf("Минимум: arr[%d] = %.4lf\n", min_idx, arr[min_idx]);
     if (min_idx + 3 >= n)
     {
-        printf("После минимального элемента меньше трех элементов.\n");
+        printf("После минимума меньше трех элементов.\n");
         return 0;
     }
     sum = arr[min_idx + 1] + arr[min_idx + 2] + arr[min_idx + 3];
-    printf("Сумма трех соседних элементов после минимального: %.4lf\n", sum);
+    printf("Сумма трех элементов после минимального: %.4lf\n", sum);
     return 0;
 }
